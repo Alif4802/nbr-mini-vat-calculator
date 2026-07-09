@@ -1,0 +1,25 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    @apply font-sans;
+  }
+  body {
+    @apply bg-ledger-paper text-ink;
+  }
+}
+
+@layer utilities {
+  /* Faint ruled-ledger-paper texture — ambient only, kept low-opacity on purpose */
+  .bg-ruled {
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent,
+      transparent 27px,
+      rgba(124, 139, 131, 0.12) 27px,
+      rgba(124, 139, 131, 0.12) 28px
+    );
+  }
+}
