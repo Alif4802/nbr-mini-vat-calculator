@@ -1,5 +1,6 @@
 import { useCalculatorStore } from '../../store/calculatorStore.js';
 import { VDS_MODES } from '../../config/vds.config.js';
+import Input from '../ui/Input.jsx';
 
 export default function WithholdingVatGroup() {
   const vdsMode = useCalculatorStore((s) => s.vdsMode);
@@ -20,7 +21,7 @@ export default function WithholdingVatGroup() {
               value={mode.id}
               checked={vdsMode === mode.id}
               onChange={() => setField('vdsMode', mode.id)}
-              className="border-slate-300"
+              className="border-slate-300 focus:ring-2 focus:ring-ledger-green"
             />
             {mode.label}
           </label>
@@ -29,18 +30,15 @@ export default function WithholdingVatGroup() {
 
       {vdsMode === 'custom' && (
         <div className="mt-2">
-          <label htmlFor="vdsCustomPercent" className="block text-xs text-slate-500 mb-1">
-            Custom withholding (% of VAT amount)
-          </label>
-          <input
+          <Input
             id="vdsCustomPercent"
+            label="Custom withholding (% of VAT amount)"
             type="number"
             step="1"
             min="0"
             max="100"
             value={vdsCustomPercent}
             onChange={(e) => setField('vdsCustomPercent', parseFloat(e.target.value) || 0)}
-            className="w-full px-3 py-2 border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-slate-500"
           />
         </div>
       )}

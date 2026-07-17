@@ -44,7 +44,7 @@ export default function PriceInputField() {
           placeholder="0.00"
           value={localValue}
           onChange={handleChange}
-          className="w-full pl-7 pr-3 py-2 border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-slate-500 focus:border-transparent"
+          className="w-full pl-7 pr-3 py-2 border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-ledger-green focus:border-transparent"
         />
       </div>
     </div>
