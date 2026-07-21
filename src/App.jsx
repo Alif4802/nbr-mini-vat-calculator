@@ -2,6 +2,7 @@
 import { useState } from 'react';
 import Navbar from './components/layout/Navbar.jsx';
 import Footer from './components/layout/Footer.jsx';
+import HeroBanner from './components/layout/HeroBanner.jsx';
 import DashboardPage from './pages/DashboardPage.jsx';
 import DisclaimerModal from './components/calculator/DisclaimerModal.jsx';
 import { useUrlSync } from './hooks/useUrlSync.js';
@@ -16,6 +17,7 @@ export default function App() {
     <div className="min-h-screen bg-ledger-paper flex flex-col font-sans">
       <Navbar />
       <div className="flex-1 bg-ruled">
+        <HeroBanner />
         <DashboardPage />
       </div>
       <Footer onOpenDisclaimer={() => setIsDisclaimerOpen(true)} />
