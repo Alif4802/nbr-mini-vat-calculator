@@ -17,6 +17,15 @@ export default function PriceInputField() {
     return () => clearTimeout(timeoutRef.current);
   }, []);
 
+  // Sync local input with store changes (e.g. on reset),
+  // but only when the parsed local value is different from the store value.
+  useEffect(() => {
+    const parsedLocal = parseFloat(localValue) || 0;
+    if (storeValue !== parsedLocal) {
+      setLocalValue(storeValue === 0 ? '' : String(storeValue));
+    }
+  }, [storeValue]);
+
   function handleChange(e) {
     const raw = e.target.value;
     // Allow only digits and a single decimal point while typing.

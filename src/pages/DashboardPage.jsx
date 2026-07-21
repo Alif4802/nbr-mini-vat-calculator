@@ -1,27 +1,21 @@
-import Card from '../components/ui/Card.jsx';
-import PriceInputField from '../components/calculator/PriceInputField.jsx';
-import PriceTypeToggle from '../components/calculator/PriceTypeToggle.jsx';
-import SectorSelect from '../components/calculator/SectorSelect.jsx';
-import VatRateField from '../components/calculator/VatRateField.jsx';
-import SupplementaryDutyGroup from '../components/calculator/SupplementaryDutyGroup.jsx';
-import WithholdingVatGroup from '../components/calculator/WithholdingVatGroup.jsx';
-import BreakdownTable from '../components/calculator/BreakdownTable.jsx';
+// src/pages/DashboardPage.jsx
+import InputPanel from '../components/calculator/InputPanel.jsx';
+import ResultsPanel from '../components/calculator/ResultsPanel.jsx';
+import { useCalculatorStore } from '../store/calculatorStore.js';
 
 export default function DashboardPage() {
+  const basePrice = useCalculatorStore((s) => s.basePrice);
+  const hasCalculation = basePrice > 0;
+
   return (
     <main className="max-w-4xl mx-auto px-4 py-8">
-      <div className="grid md:grid-cols-2 gap-6">
-        <Card className="space-y-4">
-          <PriceInputField />
-          <PriceTypeToggle />
-          <SectorSelect />
-          <VatRateField />
-          <SupplementaryDutyGroup />
-          <WithholdingVatGroup />
-        </Card>
-
-        <div>
-          <BreakdownTable />
+      <div className="grid md:grid-cols-2 gap-6 items-start">
+        {/* Results reflows above inputs on mobile if user has typed a price */}
+        <div className={hasCalculation ? 'order-2 md:order-1' : 'order-1'}>
+          <InputPanel />
+        </div>
+        <div className={hasCalculation ? 'order-1 md:order-2' : 'order-2'}>
+          <ResultsPanel />
         </div>
       </div>
     </main>
