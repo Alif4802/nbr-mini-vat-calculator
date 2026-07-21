@@ -5,23 +5,36 @@ import { useCalculatorStore } from '../../store/calculatorStore.js';
 import HighlightCard from './HighlightCard.jsx';
 import BreakdownTable from './BreakdownTable.jsx';
 import { generateCalculationSummary } from '../../lib/clipboard.js';
-import { Copy, Check } from 'lucide-react';
+import { useUrlSync } from '../../hooks/useUrlSync.js';
+import { Copy, Check, Share2 } from 'lucide-react';
 
 export default function ResultsPanel() {
   const result = useVatCalculation();
   const priceType = useCalculatorStore((s) => s.priceType);
   const vatRate = useCalculatorStore((s) => s.vatRate);
+  const sectorId = useCalculatorStore((s) => s.sectorId);
+  const customSectorLabel = useCalculatorStore((s) => s.customSectorLabel);
+  const { copyShareableLink } = useUrlSync();
 
-  const [copied, setCopied] = useState(false);
+  const [copiedSummary, setCopiedSummary] = useState(false);
+  const [copiedLink, setCopiedLink] = useState(false);
 
-  const handleCopy = async () => {
-    const summary = generateCalculationSummary(result, priceType, vatRate);
+  const handleCopySummary = async () => {
+    const summary = generateCalculationSummary(result, priceType, vatRate, sectorId, customSectorLabel);
     try {
       await navigator.clipboard.writeText(summary);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
+      setCopiedSummary(true);
+      setTimeout(() => setCopiedSummary(false), 2000);
     } catch (err) {
-      console.error('Failed to copy text: ', err);
+      console.error('Failed to copy summary text: ', err);
+    }
+  };
+
+  const handleCopyLink = async () => {
+    const success = await copyShareableLink();
+    if (success) {
+      setCopiedLink(true);
+      setTimeout(() => setCopiedLink(false), 2000);
     }
   };
 
@@ -30,26 +43,49 @@ export default function ResultsPanel() {
       <HighlightCard />
       <BreakdownTable />
 
-      <button
-        onClick={handleCopy}
-        className={`w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-sm border text-sm font-medium transition-all focus:outline-none focus:ring-2 focus:ring-ledger-green ${
-          copied
-            ? 'bg-ledger-green/10 border-ledger-green text-ledger-green'
-            : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'
-        }`}
-      >
-        {copied ? (
-          <>
-            <Check className="w-4 h-4" />
-            Copied summary!
-          </>
-        ) : (
-          <>
-            <Copy className="w-4 h-4" />
-            Copy plain-text summary
-          </>
-        )}
-      </button>
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+        <button
+          onClick={handleCopySummary}
+          className={`flex items-center justify-center gap-2 py-2.5 px-3 rounded-sm border text-xs font-medium transition-all focus:outline-none focus:ring-2 focus:ring-ledger-green ${
+            copiedSummary
+              ? 'bg-ledger-green/10 border-ledger-green text-ledger-green'
+              : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'
+          }`}
+        >
+          {copiedSummary ? (
+            <>
+              <Check className="w-3.5 h-3.5" />
+              Copied Summary!
+            </>
+          ) : (
+            <>
+              <Copy className="w-3.5 h-3.5" />
+              Copy Text Summary
+            </>
+          )}
+        </button>
+
+        <button
+          onClick={handleCopyLink}
+          className={`flex items-center justify-center gap-2 py-2.5 px-3 rounded-sm border text-xs font-medium transition-all focus:outline-none focus:ring-2 focus:ring-ledger-green ${
+            copiedLink
+              ? 'bg-ledger-green/10 border-ledger-green text-ledger-green'
+              : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'
+          }`}
+        >
+          {copiedLink ? (
+            <>
+              <Check className="w-3.5 h-3.5" />
+              Copied Share Link!
+            </>
+          ) : (
+            <>
+              <Share2 className="w-3.5 h-3.5" />
+              Share Link
+            </>
+          )}
+        </button>
+      </div>
     </div>
   );
 }

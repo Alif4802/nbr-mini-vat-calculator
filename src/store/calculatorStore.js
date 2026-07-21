@@ -6,6 +6,7 @@ export const useCalculatorStore = create((set) => ({
   basePrice: 0,
   priceType: 'exclusive', // 'exclusive' | 'inclusive'
   sectorId: 'standard',
+  customSectorLabel: 'Custom Category',
   vatRate: SECTOR_RATES[0].rate,
   truncationEnabled: SECTOR_RATES[0].truncated,
   truncationPercent: SECTOR_RATES[0].truncationPercent,
@@ -30,6 +31,7 @@ export const useCalculatorStore = create((set) => ({
   reset: () =>
     set({
       basePrice: 0,
+      customSectorLabel: 'Custom Category',
       sdEnabled: false,
       sdRate: 0,
       vdsMode: 'none',

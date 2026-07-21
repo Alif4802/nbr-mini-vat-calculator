@@ -97,3 +97,64 @@ export function calculateVat(input) {
     effectiveVatRate: round2(effectiveVatRate),
   };
 }
+
+/**
+ * Calculates aggregated totals across multiple invoice line items.
+ * @param {Array<Object>} items - Array of line items
+ * @param {'none'|'full'|'oneThird'|'custom'} [globalVdsMode='none']
+ * @param {number} [globalVdsCustomPercent=0]
+ * @returns {Object} Multi-item invoice breakdown
+ */
+export function calculateMultiItemInvoice(items = [], globalVdsMode = 'none', globalVdsCustomPercent = 0) {
+  let subtotal = 0;
+  let totalSd = 0;
+  let totalVat = 0;
+  let totalPayable = 0;
+
+  const itemBreakdowns = items.map((item) => {
+    const qty = Number.isFinite(item.quantity) && item.quantity > 0 ? item.quantity : 1;
+    const unitPrice = Number.isFinite(item.unitPrice) && item.unitPrice > 0 ? item.unitPrice : 0;
+    const itemBasePrice = unitPrice * qty;
+
+    const calc = calculateVat({
+      basePrice: itemBasePrice,
+      priceType: item.priceType ?? 'exclusive',
+      vatRate: item.vatRate ?? 15,
+      truncationEnabled: item.truncationEnabled ?? false,
+      truncationPercent: item.truncationPercent ?? 100,
+      sdEnabled: item.sdEnabled ?? false,
+      sdRate: item.sdRate ?? 0,
+      vdsMode: 'none',
+    });
+
+    subtotal += calc.basePrice;
+    totalSd += calc.sdAmount;
+    totalVat += calc.vatAmount;
+    totalPayable += calc.totalPayable;
+
+    return {
+      ...item,
+      quantity: qty,
+      unitPrice,
+      itemBasePrice: calc.basePrice,
+      vatAmount: calc.vatAmount,
+      sdAmount: calc.sdAmount,
+      totalPayable: calc.totalPayable,
+    };
+  });
+
+  const vdsFraction = getVdsFraction(globalVdsMode, globalVdsCustomPercent);
+  const totalVds = round2(totalVat * vdsFraction);
+  const netReceivable = round2(totalPayable - totalVds);
+
+  return {
+    items: itemBreakdowns,
+    subtotal: round2(subtotal),
+    totalSd: round2(totalSd),
+    totalVat: round2(totalVat),
+    totalPayable: round2(totalPayable),
+    totalVds,
+    netReceivable,
+  };
+}
+

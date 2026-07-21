@@ -1,23 +1,27 @@
+// src/components/layout/Navbar.jsx
 import { useState } from 'react';
 import RateReferenceModal from '../calculator/RateReferenceModal.jsx';
+import { BookOpen } from 'lucide-react';
 
 export default function Navbar() {
   const [isRateModalOpen, setIsRateModalOpen] = useState(false);
 
   return (
-    <header className="bg-ledger-green text-white">
+    <header className="bg-ledger-green text-white shadow-sm">
       <div className="max-w-4xl mx-auto px-4 py-4 flex items-center justify-between">
         <div>
-          <h1 className="font-display text-xl font-semibold tracking-tight">
+          <h1 className="font-display text-xl font-semibold tracking-tight flex items-center gap-2">
             NBR Mini-VAT Calculator
           </h1>
-          <p className="text-xs text-white/70">Unofficial &middot; VAT &amp; SD Act 2012</p>
+          <p className="text-xs text-white/70">Unofficial &middot; VAT &amp; SD Act 2012 (SME &amp; F-Commerce Tooling)</p>
         </div>
         <button
+          type="button"
           onClick={() => setIsRateModalOpen(true)}
-          className="text-sm font-medium border border-white/30 rounded-sm px-3 py-1.5 hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white transition-colors"
+          className="text-xs sm:text-sm font-medium border border-white/30 rounded-sm px-3 py-1.5 hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white transition-colors flex items-center gap-1.5"
         >
-          Rate reference
+          <BookOpen className="w-3.5 h-3.5" />
+          <span>Rate Reference &amp; SRO</span>
         </button>
       </div>
       <RateReferenceModal isOpen={isRateModalOpen} onClose={() => setIsRateModalOpen(false)} />

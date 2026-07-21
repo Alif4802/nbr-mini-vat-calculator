@@ -1,7 +1,9 @@
 // src/components/calculator/InputPanel.jsx
 import Card from '../ui/Card.jsx';
+import Input from '../ui/Input.jsx';
 import PriceInputField from './PriceInputField.jsx';
 import PriceTypeToggle from './PriceTypeToggle.jsx';
+import SmartProductSearch from './SmartProductSearch.jsx';
 import SectorSelect from './SectorSelect.jsx';
 import VatRateField from './VatRateField.jsx';
 import TruncatedBaseToggle from './TruncatedBaseToggle.jsx';
@@ -12,6 +14,9 @@ import { RotateCcw } from 'lucide-react';
 
 export default function InputPanel() {
   const reset = useCalculatorStore((s) => s.reset);
+  const sectorId = useCalculatorStore((s) => s.sectorId);
+  const customSectorLabel = useCalculatorStore((s) => s.customSectorLabel);
+  const setField = useCalculatorStore((s) => s.setField);
 
   return (
     <Card className="space-y-5">
@@ -32,7 +37,17 @@ export default function InputPanel() {
       <div className="space-y-4">
         <PriceInputField />
         <PriceTypeToggle />
+        <SmartProductSearch />
         <SectorSelect />
+        {sectorId === 'custom' && (
+          <Input
+            id="customSectorLabel"
+            label="Custom Sector / Item Description"
+            placeholder="e.g., Gold Jewelry, Export Service"
+            value={customSectorLabel}
+            onChange={(e) => setField('customSectorLabel', e.target.value)}
+          />
+        )}
         <VatRateField />
         <TruncatedBaseToggle />
         <SupplementaryDutyGroup />

@@ -1,32 +1,75 @@
-# Contributing
+# Contributing Guide to NBR Mini-VAT Calculator
 
-## The most valuable contribution: rate verification & updates
+Thank you for helping keep this tool accurate and useful for Bangladeshi SMEs, F-Commerce merchants, and developers!
 
-Bangladesh's VAT rates, truncated value bases, and VDS categories change via SRO
-(Statutory Regulatory Order), typically around each Finance Ordinance / national budget cycle.
-This project is only as trustworthy as `src/config/vatRates.config.js` and
-`src/config/vds.config.js` are current.
+---
 
-**If you know the current, correctly-sourced rate for a sector:**
+## 1. Rate Verification & SRO Updates (Highest Priority)
 
-1. Open `src/config/vatRates.config.js`.
-2. Update the relevant `rate` / `truncationPercent` value.
-3. Update `sourceRef` to cite the specific SRO number or Third Schedule clause.
-4. Bump `VAT_RATES_VERSION` (e.g. `FY2026-27-v1`).
-5. Open a PR titled `rates: update <sector> per SRO <number>`.
+Bangladesh's VAT rates, truncated value bases, and VDS rules change via Statutory Regulatory Orders (SROs) issued by the National Board of Revenue (NBR) and Ministry of Finance, typically during each annual Finance Bill / budget cycle.
 
-Rate PRs do not need to touch any component code and are reviewed/merged quickly — this is
-intentional. Please do not bundle a rate update with an unrelated feature change.
+This project is built around the principle that **rates are data, not code**. All tax rates live exclusively in `src/config/vatRates.config.js`.
 
-## Code contributions
+### How to submit a rate update PR:
 
-- Keep tax math inside `src/lib/vatEngine.js` — it should remain pure (no React, no store
-  access) and fully covered by `tests/vatEngine.test.js`.
-- New UI should read/write through `src/store/calculatorStore.js`, not local component state,
-  unless the state is purely presentational (e.g. an input's local typing buffer).
-- Run `npm run test` before opening a PR.
+1. **Locate the target config file**:
+   Open `src/config/vatRates.config.js`.
 
-## Reporting a suspected rate error
+2. **Update the sector definition**:
+   Modify the relevant `rate` and `truncationPercent` values.
+   ```javascript
+   {
+     id: 'it_ites',
+     label: 'IT / ITES / Freelance Services',
+     rate: 15,
+     truncated: true,
+     truncationPercent: 33,
+     sourceRef: 'Third Schedule — SRO No. 180-AIN/2024/225-VAT',
+   }
+   ```
 
-If you believe a rate is wrong but aren't sure of the correct current value, please open an
-issue rather than guessing — include a link to the SRO or official source if you have one.
+3. **Cite the official SRO / Gazette reference**:
+   Always fill out `sourceRef` with the official SRO number or Third Schedule clause (e.g. `SRO No. XXX-AIN/2025/XXX-VAT`).
+
+4. **Bump the Config Version Tag**:
+   Update `VAT_RATES_VERSION` at the top of `src/config/vatRates.config.js` (e.g., `FY2026-27-v1`).
+
+5. **Test and Submit**:
+   Run `npm run test` to verify all math calculations pass.
+   Open a pull request titled: `rates: update <sector_name> per SRO <number>`.
+
+---
+
+## 2. Product Keyword Mappings (`src/config/products.config.js`)
+
+To help merchants find their VAT category quickly by typing natural language product names (e.g., "Kacchi", "Web Design", "Shirt"), we maintain a keyword mapping file.
+
+### Adding new product keywords:
+
+1. Open `src/config/products.config.js`.
+2. Add your keywords under the appropriate sector mapping:
+   ```javascript
+   {
+     name: 'Biryani, Kacchi & Restaurant Catering',
+     sectorId: 'restaurant',
+     keywords: ['biryani', 'kacchi', 'tehari', 'mutton kacchi', 'cafe'],
+   }
+   ```
+3. Run `npm run test` to verify zero breaking changes.
+
+---
+
+## 3. Core Math & Code Contributions
+
+- **Tax Engine Isolation**: All tax formulas must reside inside `src/lib/vatEngine.js` as pure, side-effect-free functions. Never embed calculation math directly inside React components.
+- **State Management**: Use `src/store/calculatorStore.js` (Zustand) for global form state.
+- **Testing**: Every new formula feature must be accompanied by unit tests in `tests/vatEngine.test.js`.
+
+---
+
+## 4. Reporting Suspected Rate Errors
+
+If you notice a rate discrepancy but do not have the official gazetted SRO number, please open an Issue on GitHub with:
+- Product / sector name
+- Suspected correct rate
+- Link to NBR portal / news announcement (if available)
