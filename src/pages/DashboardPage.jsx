@@ -12,40 +12,41 @@ export default function DashboardPage() {
   const hasCalculation = basePrice > 0;
 
   return (
-    <main className="max-w-4xl mx-auto px-4 py-6">
-      {/* Mode Switcher Tabs */}
+    <main className="max-w-4xl mx-auto px-4 py-6 font-sans">
+      {/* Tactile Ledger Segment Control Tabs */}
       <div className="flex items-center justify-center mb-6">
-        <div className="bg-slate-200/80 p-1 rounded-md inline-flex gap-1 border border-slate-300/50 shadow-inner">
+        <div className="bg-white border border-ledger-slate/30 p-1 rounded-sm inline-flex gap-1 shadow-xs">
           <button
             type="button"
             onClick={() => setActiveMode('single')}
-            className={`flex items-center gap-1.5 px-4 py-1.5 rounded-sm text-xs font-semibold transition-all ${
+            className={`flex items-center gap-2 px-4 py-1.5 rounded-sm text-xs font-semibold tracking-tight transition-all ${
               activeMode === 'single'
-                ? 'bg-white text-ledger-green shadow-sm'
-                : 'text-slate-600 hover:text-slate-900'
+                ? 'bg-ledger-green text-white shadow-xs'
+                : 'text-ink/70 hover:text-ink hover:bg-ledger-paper/60'
             }`}
           >
             <Calculator className="w-3.5 h-3.5" />
-            Single Item Calculator
+            <span>Single Item Calculator</span>
           </button>
+
           <button
             type="button"
             onClick={() => setActiveMode('multi')}
-            className={`flex items-center gap-1.5 px-4 py-1.5 rounded-sm text-xs font-semibold transition-all ${
+            className={`flex items-center gap-2 px-4 py-1.5 rounded-sm text-xs font-semibold tracking-tight transition-all ${
               activeMode === 'multi'
-                ? 'bg-white text-ledger-green shadow-sm'
-                : 'text-slate-600 hover:text-slate-900'
+                ? 'bg-ledger-green text-white shadow-xs'
+                : 'text-ink/70 hover:text-ink hover:bg-ledger-paper/60'
             }`}
           >
             <Receipt className="w-3.5 h-3.5" />
-            Multi-Item Invoice Builder
+            <span>Multi-Item Quick Quote</span>
           </button>
         </div>
       </div>
 
       {activeMode === 'single' ? (
         <div className="grid md:grid-cols-2 gap-6 items-start">
-          {/* Results reflows above inputs on mobile if user has typed a price */}
+          {/* Results reflows above inputs on mobile when a calculation exists */}
           <div className={hasCalculation ? 'order-2 md:order-1' : 'order-1'}>
             <InputPanel />
           </div>

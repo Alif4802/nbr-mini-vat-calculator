@@ -19,13 +19,18 @@ export default function HighlightCard() {
   };
 
   return (
-    <div className="bg-ledger-green text-white rounded-sm p-6 shadow-sm border border-ledger-greenDark/20 relative overflow-hidden">
+    <div className="bg-gradient-to-br from-ledger-green via-ledger-greenDark to-[#062c1d] text-white rounded-sm p-6 shadow-md border border-emerald-950/50 relative overflow-hidden">
       <div className="relative z-10 flex items-start justify-between">
         <div>
-          <span className="text-xs font-semibold uppercase tracking-wider text-ledger-paper/85 block mb-1">
-            Net Receivable (Seller gets)
-          </span>
-          <div className="text-3xl font-bold font-mono tracking-tight">
+          <div className="flex items-center gap-1.5 mb-1">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-200">
+              Net Receivable (Seller gets)
+            </span>
+            <span className="text-[9px] font-mono font-bold bg-white/10 text-emerald-300 px-1.5 py-0.2 rounded border border-white/10">
+              FINAL
+            </span>
+          </div>
+          <div className="text-3xl sm:text-4xl font-bold font-mono tracking-tight text-white drop-shadow-xs">
             {formatBDT(netReceivable)}
           </div>
         </div>
@@ -33,16 +38,19 @@ export default function HighlightCard() {
         <button
           type="button"
           onClick={handleCopyAmount}
-          className="bg-white/10 hover:bg-white/20 text-white p-2 rounded transition-colors"
+          className="bg-white/10 hover:bg-white/20 border border-white/20 text-white p-2.5 rounded-sm transition-all focus:outline-none focus:ring-2 focus:ring-emerald-300"
           title="Copy Net BDT Amount"
         >
           {copied ? <Check className="w-4 h-4 text-emerald-300" /> : <Copy className="w-4 h-4" />}
         </button>
       </div>
 
-      {/* Decorative ambient background element */}
-      <div className="absolute right-0 bottom-0 translate-x-4 translate-y-4 text-ledger-greenDark/15 font-mono text-7xl font-bold select-none pointer-events-none">
-        BDT
+      {/* Official Mushak Stamp Watermark */}
+      <div
+        aria-hidden="true"
+        className="absolute -right-3 -bottom-3 rotate-12 border-2 border-emerald-400/20 text-emerald-400/20 text-[10px] font-bold uppercase tracking-widest rounded-full w-24 h-24 flex items-center justify-center font-display select-none pointer-events-none"
+      >
+        MUSHAK 6.3
       </div>
     </div>
   );

@@ -55,12 +55,12 @@ export default function ResultsPanel() {
           {copiedSummary ? (
             <>
               <Check className="w-3.5 h-3.5" />
-              Copied Summary!
+              Copied for Customer!
             </>
           ) : (
             <>
               <Copy className="w-3.5 h-3.5" />
-              Copy Text Summary
+              Copy Summary for Customer
             </>
           )}
         </button>

@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { useCalculatorStore } from '../../store/calculatorStore.js';
 import Toggle from '../ui/Toggle.jsx';
 import Input from '../ui/Input.jsx';
-import { ChevronDown, ChevronUp } from 'lucide-react';
+import { ChevronDown, ChevronUp, AlertCircle } from 'lucide-react';
 
 export default function SupplementaryDutyGroup() {
   const sdEnabled = useCalculatorStore((s) => s.sdEnabled);
@@ -12,29 +12,29 @@ export default function SupplementaryDutyGroup() {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <div className="border-t border-slate-100 pt-4">
+    <div className="border-t border-ledger-slate/20 pt-3">
       <button
         type="button"
         onClick={() => setIsOpen(!isOpen)}
-        className="w-full flex items-center justify-between py-1 text-slate-700 hover:text-slate-900 transition-colors focus:outline-none"
+        className="w-full flex items-center justify-between p-2 hover:bg-slate-50 rounded transition-all focus:outline-none focus:ring-1 focus:ring-ledger-green"
       >
-        <span className="text-sm font-medium flex items-center gap-2">
+        <span className="text-xs font-bold font-display uppercase tracking-wider text-ledger-slate flex items-center gap-2">
           Supplementary Duty (SD)
           {sdEnabled && sdRate > 0 && (
-            <span className="text-[10px] font-bold bg-stamp/10 text-stamp px-1.5 py-0.5 rounded-full font-mono">
+            <span className="text-[10px] font-bold bg-stamp/10 text-stamp border border-stamp/20 px-2 py-0.5 rounded font-mono">
               Active: {sdRate}%
             </span>
           )}
         </span>
         {isOpen ? (
-          <ChevronUp className="w-4 h-4 text-slate-400" />
+          <ChevronUp className="w-4 h-4 text-ledger-slate" />
         ) : (
-          <ChevronDown className="w-4 h-4 text-slate-400" />
+          <ChevronDown className="w-4 h-4 text-ledger-slate" />
         )}
       </button>
 
       {isOpen && (
-        <div className="mt-3 space-y-3 pl-1 border-l border-slate-100 ml-1">
+        <div className="mt-3 space-y-3 pl-2 border-l-2 border-ledger-slate/30 ml-2">
           <Toggle
             id="sdEnabled"
             label="Enable SD calculation"

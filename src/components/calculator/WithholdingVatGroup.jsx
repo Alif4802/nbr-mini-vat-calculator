@@ -19,35 +19,35 @@ export default function WithholdingVatGroup() {
   };
 
   return (
-    <div className="border-t border-slate-100 pt-4">
+    <div className="border-t border-ledger-slate/20 pt-3">
       <button
         type="button"
         onClick={() => setIsOpen(!isOpen)}
-        className="w-full flex items-center justify-between py-1 text-slate-700 hover:text-slate-900 transition-colors focus:outline-none"
+        className="w-full flex items-center justify-between p-2 hover:bg-slate-50 rounded transition-all focus:outline-none focus:ring-1 focus:ring-ledger-green"
       >
-        <span className="text-sm font-medium flex items-center gap-2">
+        <span className="text-xs font-bold font-display uppercase tracking-wider text-ledger-slate flex items-center gap-2">
           VAT Deduction at Source (VDS)
           {vdsMode !== 'none' && (
-            <span className="text-[10px] font-bold bg-ledger-green/10 text-ledger-green px-1.5 py-0.5 rounded-full font-mono">
+            <span className="text-[10px] font-bold bg-ledger-green/10 text-ledger-green border border-ledger-green/20 px-2 py-0.5 rounded font-mono">
               {getVdsLabel()}
             </span>
           )}
         </span>
         {isOpen ? (
-          <ChevronUp className="w-4 h-4 text-slate-400" />
+          <ChevronUp className="w-4 h-4 text-ledger-slate" />
         ) : (
-          <ChevronDown className="w-4 h-4 text-slate-400" />
+          <ChevronDown className="w-4 h-4 text-ledger-slate" />
         )}
       </button>
 
       {isOpen && (
-        <div className="mt-3 space-y-3 pl-1 border-l border-slate-100 ml-1">
-          <span className="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">
+        <div className="mt-3 space-y-3 pl-2 border-l-2 border-ledger-slate/30 ml-2">
+          <span className="block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1 font-display">
             Withholding Mode
           </span>
           <div className="space-y-1.5">
             {VDS_MODES.map((mode) => (
-              <label key={mode.id} className="flex items-center gap-2 cursor-pointer text-sm text-slate-600">
+              <label key={mode.id} className="flex items-center gap-2 cursor-pointer text-xs font-medium text-slate-700 hover:text-ink">
                 <input
                   type="radio"
                   name="vdsMode"
